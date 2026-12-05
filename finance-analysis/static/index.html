@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业财务能力对比分析平台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M6 22l5-7 4 3 6-9 5 6' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1>企业财务能力对比分析平台</h1>
+    <p class="subtitle">盈利能力 · 营运能力 · 偿债能力 · 成长能力 ｜ 数据来源：baostock ｜ 本地运行</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ========== 输入面板 ========== -->
+  <section class="card panel">
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="targetCode">目标企业股票代码 <span class="req">*</span></label>
+        <input id="targetCode" type="text" placeholder="如 600519 或 sh.600519" maxlength="12" autocomplete="off">
+        <div id="targetInfo" class="chips"></div>
+      </div>
+
+      <div class="field">
+        <label for="peerInput">对比企业股票代码（可添加多个）</label>
+        <div class="input-row">
+          <input id="peerInput" type="text" placeholder="如 000858，回车添加" maxlength="12" autocomplete="off">
+          <button id="btnAddPeer" type="button" class="btn ghost">＋ 添加</button>
+        </div>
+        <div id="peerList" class="chips"></div>
+      </div>
+
+      <div class="field">
+        <label for="industryInput">行业名称（参考信息，可选）</label>
+        <input id="industryInput" type="text" placeholder="如：白酒 / 医药 / 新能源" maxlength="30">
+      </div>
+
+      <div class="field">
+        <label>分析年份范围</label>
+        <div class="input-row years">
+          <select id="startYear"></select>
+          <span class="sep">至</span>
+          <select id="endYear"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnAnalyze" type="button" class="btn primary">开始分析</button>
+      <button id="btnExport" type="button" class="btn secondary" disabled>导出勾选能力 CSV</button>
+      <button id="btnExample" type="button" class="btn ghost">载入示例</button>
+      <button id="btnReset" type="button" class="btn ghost">清空</button>
+    </div>
+
+    <div class="export-options" style="margin-top:10px;font-size:13px;color:#475569;">
+        <span style="margin-right:8px;">导出能力（可多选）：</span>
+        <label style="margin-right:14px;">
+          <input type="checkbox" class="export-cap" value="profit" checked> 盈利能力
+        </label>
+        <label style="margin-right:14px;">
+          <input type="checkbox" class="export-cap" value="operation" checked> 营运能力
+        </label>
+        <label style="margin-right:14px;">
+          <input type="checkbox" class="export-cap" value="solvency" checked> 偿债能力
+        </label>
+        <label style="margin-right:14px;">
+          <input type="checkbox" class="export-cap" value="growth" checked> 成长能力
+        </label>
+      </div>
+
+      <div id="statusBar" class="status-bar"></div>
+  </section>
+
+  <!-- ========== 摘要 ========== -->
+  <section id="summary" class="card hidden"></section>
+
+  <!-- ========== 结果 ========== -->
+  <div id="results" class="hidden">
+    <div id="warnings"></div>
+    <div id="capabilitySections"></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>数据口径说明</strong></p>
+    <ul>
+      <li>数据来源为 baostock 财务指标接口（年报口径，Q4 全年累计）；使用需联网并登录 baostock 服务器。</li>
+      <li>比率类指标（ROE、利润率、同比增长率等）由 baostock 返回的小数统一换算为百分数；金额单位由元换算为亿元。</li>
+      <li>“资产负债率”为计算值（= 1 − 1/产权比率(权益乘数)），因 baostock 原始字段存在系统性失真。</li>
+      <li>baostock 未收录北交所（bj.）股票、部分退市股；上市前 / 退市后年份无数据，表格中显示为 “—” 。</li>
+      <li>CSV 导出可勾选能力，每个能力单独一个文件，空值导出为空单元格。</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="/static/vendor/echarts.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
